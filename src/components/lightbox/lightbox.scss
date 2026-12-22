@@ -1,0 +1,20 @@
+/* ---------- lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(43,20,34,.92);display:grid;place-items:center;padding:clamp(12px,4vw,48px);cursor:zoom-out;animation:pageIn .3s var(--ease)}
+.lightbox figure{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.lightbox img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#fff}
+.lightbox figcaption{color:var(--ivory);font:400 italic 1.2rem var(--serif)}
+.lightbox-close{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--ivory);color:var(--plum);font-size:1.2rem;font-weight:700;cursor:pointer}
+.lightbox :focus-visible{outline-color:var(--ivory)}
+.lightbox img.can-zoom{cursor:zoom-in}
+.lightbox-zoom{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);min-height:44px;padding:.5rem 1.2rem;border-radius:99px;border:0;background:var(--ivory);color:var(--plum);font-weight:700;cursor:pointer}
+/* enlarged: the image keeps its size and the viewer scrolls */
+.lightbox.large{display:block;overflow:auto;padding:0;overscroll-behavior:contain}
+.lightbox.large figure{display:block;width:max-content;min-width:100%;max-width:none;max-height:none}
+.lightbox.large img{display:block;max-width:none;max-height:none;margin:0 auto;cursor:zoom-out}
+.lightbox.large figcaption{display:none}
+
+/* touch screens have no zoom cursor, so each image that opens shows a small magnifier */
+.cs-zoom,.by-zoom,.hm-zoom{position:relative}
+@media(hover:none),(max-width:900px){
+  .cs-zoom::after,.by-zoom::after,.hm-zoom::after{content:"";position:absolute;right:8px;bottom:8px;box-sizing:border-box;width:32px;height:32px;border-radius:50%;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.85);background:rgba(30,18,25,.78) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21M10.5 7.8v5.4M7.8 10.5h5.4'/%3E%3C/svg%3E") center/17px no-repeat}
+}

@@ -1,0 +1,40 @@
+/* =========================================================
+   INTRO
+   ========================================================= */
+.intro{position:relative;padding:clamp(5rem,12vw,9rem) var(--pad) clamp(4rem,8vw,7rem);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2rem 1.5rem;align-items:start;overflow:hidden}
+.bg-repeat{position:absolute;inset:auto -10% 6% -10%;font:900 clamp(5rem,14vw,12rem)/.9 var(--disp);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.2px rgba(75,38,60,.09);white-space:nowrap;pointer-events:none;z-index:-1}
+.intro-head{grid-column:1/7}
+.intro-sub{font-size:clamp(1.6rem,3vw,2.4rem);margin:1.6rem 0 0 18%;line-height:1;color:var(--plum-2)}
+.intro-quote{grid-column:7/13;position:relative;align-self:center;font-size:clamp(1.15rem,1.9vw,1.55rem);line-height:1.45}
+.intro-quote p{margin:0}
+.note-1{position:absolute;right:0;bottom:-2.5rem;transform:rotate(-4deg)}
+.intro-collage{grid-column:2/8;position:relative;height:clamp(320px,38vw,480px);margin-top:2rem}
+.polaroid{position:absolute;background:#fff;padding:12px 12px 46px;box-shadow:0 16px 40px -20px rgba(75,38,60,.5);width:min(56%,300px);transition:transform .5s var(--ease)}
+.polaroid .ph{aspect-ratio:4/5}
+.polaroid .ph.ph-sq{aspect-ratio:1}
+.polaroid .hand{position:absolute;left:14px;bottom:10px;font-size:1.2rem}
+.p1{left:14%;top:0;transform:rotate(-6deg);width:min(72%,380px)}
+.polaroid:hover{transform:rotate(0) scale(1.04);z-index:3}
+.tape{position:absolute;width:110px;height:30px;background:rgba(214,221,181,.75);z-index:4;box-shadow:0 1px 2px rgba(0,0,0,.06);-webkit-mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent 0)}
+.t1{left:30%;top:-4%;transform:rotate(-18deg)}
+.burst-small{position:absolute;width:150px;height:150px;inset:auto auto -4% 38%;fill:var(--pink);z-index:5}
+.dirs{grid-column:9/13;list-style:none;margin:2rem 0 0;padding:0;align-self:end}
+.dirs li{font:400 italic clamp(1.3rem,2vw,1.7rem)/1.2 var(--serif);padding:.5rem 0;border-bottom:1px solid rgba(75,38,60,.18);transition:padding .3s var(--ease),color .3s}
+.dirs li:hover{padding-left:.8rem;color:var(--lilac-t)}
+.dirs li:first-child span{font:700 .82rem var(--sans);font-style:normal;background:var(--plum);color:var(--ivory);padding:.35rem .7rem;border-radius:6px}
+.dirs li:first-child{border:0}
+/* phones and iPads, upright or sideways */
+@media(max-width:1200px),(pointer:coarse){
+  /* as tall as the polaroid; the burst peeks out from behind its lower right corner */
+  .intro-collage{height:auto;margin-bottom:1rem}
+  .p1{position:relative;left:0;margin-left:14%;z-index:1}
+  .burst-small{width:96px;height:96px;inset:auto auto -4px calc(14% + min(72%,380px) - 56px);z-index:0}
+}
+/* iPads have room for a bigger burst */
+@media(min-width:600px) and (max-width:1200px),(min-width:600px) and (pointer:coarse){
+  .burst-small{width:150px;height:150px;bottom:-26px;left:calc(14% + min(72%,380px) - 82px)}
+}
+@media(max-width:900px){
+  .intro-head,.intro-quote,.intro-collage,.dirs{grid-column:1/-1}
+  .note-1{position:static;display:block;margin-top:1rem}
+}

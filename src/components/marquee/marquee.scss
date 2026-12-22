@@ -1,0 +1,14 @@
+.marquee{overflow:hidden;white-space:nowrap;padding:1rem 0;position:relative;z-index:3}
+.marquee-plum{background:var(--plum);color:var(--ivory);transform:rotate(-2deg);margin:2rem -2% 0;width:104%}
+.marquee-lilac{background:var(--lilac);color:var(--plum)}
+.marquee-track{display:inline-flex;align-items:center;animation:marquee 32s linear infinite}
+.marquee-track.rev{animation-direction:reverse}
+.mq-item{display:inline-flex;align-items:center;gap:2rem;padding-right:2rem}
+.mq-item span{font:800 clamp(1.3rem,3vw,2.3rem)/1 var(--disp);letter-spacing:-.04em;text-transform:uppercase}
+.mq-item:nth-child(even) span{font:400 italic clamp(1.6rem,3.6vw,2.8rem)/1 var(--serif);text-transform:none;letter-spacing:0}
+.marquee i{font-style:normal;color:var(--sage);font-size:1.6rem}
+.marquee-lilac i{color:var(--plum)}
+.marquee.paused .marquee-track{animation-play-state:paused}
+/* only where hover is real: on touch, a tap would leave :hover stuck on */
+@media(hover:hover){.marquee:hover .marquee-track{animation-play-state:paused}}
+@keyframes marquee{to{transform:translateX(-50%)}}

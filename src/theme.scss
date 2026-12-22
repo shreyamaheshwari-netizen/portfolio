@@ -1,0 +1,52 @@
+/* =========================================================
+   DARK THEME
+   Page ink and paper swap. Coloured bands, paper cards and pastel
+   stickers keep their light-theme tokens, so they look the same in both.
+   New component: only list it below if it has its own fixed background.
+   ========================================================= */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ivory:#1E1219;
+  --paper:#281822;
+  --plum:#F1E7EB;
+  --plum-2:#DDBFCE;
+  --lilac-t:#C9AEE8;
+
+  /* bands, cards and stickers that stay as they are */
+  :is(.about,.marquee,.outcome,.cs-chapter,.by-show,.by-toc,.logo-mark,.lightbox,.by-lightbox,
+      .label-chip,.tag,.sticker-list li,.tool,.card-sticker,.cs-tag,.stamp-post,.ph-label,
+      .idcard,.polaroid,.by-id,.by-type-card,.sticker-pill,.cs-chips span,.tg-tile,
+      .folder-front span,.next,.by-final,.handmade,.videography),
+  .by-steps li::before{
+    --ivory:#F3F0ED;
+    --paper:#EFE9E2;
+    --plum:#4B263C;
+    --plum-2:#6B3A57;
+    --lilac-t:#7A58A3;
+  }
+  /* of those, the ones that inherit their text colour from the page */
+  :is(.idcard,.polaroid,.by-id,.by-type-card,.sticker-pill,.cs-chips span,.tg-tile,
+      .folder-front span,.next,.by-final,.handmade,.videography),
+  .by-steps li::before{color:var(--plum)}
+
+  /* sage hovers need dark text */
+  :is(.nav-links a:not(.nav-cta),.chip:not(.on),.pj-back,.cv-btn:not(.cv-big),.copy,.tg-close):hover{color:#4B263C}
+  ::selection{color:#4B263C}
+  .tool:focus-visible{outline-color:#F1E7EB}
+
+  /* highlights sit behind light text, so tone them down */
+  mark{background:linear-gradient(transparent 55%,rgba(159,173,110,.45) 55% 92%,transparent 92%)}
+  mark.m2{background:linear-gradient(transparent 55%,rgba(217,143,163,.45) 55% 92%,transparent 92%)}
+  .links a{background-image:linear-gradient(rgba(169,140,203,.5),rgba(169,140,203,.5))}
+  .splash{opacity:.2}
+  .grain{mix-blend-mode:screen}
+
+  /* hard-coded plum tints */
+  .nav.scrolled{background:rgba(30,18,25,.84)}
+  .hero-bg-word{color:rgba(241,231,235,.05)}
+  .bg-repeat{-webkit-text-stroke-color:rgba(241,231,235,.12)}
+  :is(.dirs li,.links li,.by-legend li,.cs-block){border-color:rgba(241,231,235,.25)}
+  .dirs li:first-child{border:0}
+  .cs-chapter + .cs-block{border-top:0}
+  .cs-keys li{box-shadow:inset 0 0 0 1px rgba(241,231,235,.12)}
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shreya Maheshwari — Portfolio</title>
+    <meta
+      name="description"
+      content="Shreya Maheshwari — Fashion Communication student at NIFT Jodhpur. Visual storytelling, art direction, editorial design, branding, styling and digital art."
+    />
+    <meta
+      name="keywords"
+      content="Shreya Maheshwari, Fashion Communication, NIFT Jodhpur, Visual Merchandising, Editorial Design, Branding, Art Direction, Portfolio"
+    />
+    <meta name="author" content="Shreya Maheshwari" />
+    <meta name="theme-color" content="#F3F0ED" />
+    <!-- Apply a saved dark theme before first paint (see ThemeToggle.tsx) -->
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+          document.querySelector('meta[name="theme-color"]').content = "#1E1219";
+        }
+      } catch (e) {}
+    </script>
+    <link rel="canonical" href="%SITE_URL%" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:title" content="Shreya Maheshwari — Portfolio" />
+    <meta
+      property="og:description"
+      content="Fashion Communication student at NIFT Jodhpur, somewhere between observing and imagining."
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Shreya Maheshwari — Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Fashion Communication student at NIFT Jodhpur, somewhere between observing and imagining."
+    />
+
+    <!-- Scroll animations hide content only while html.js is set: never without
+         JavaScript, and not for long if the app fails to start (useReveal.ts
+         sets data-ready) -->
+    <script>
+      (function (root) {
+        root.classList.add("js");
+        setTimeout(function () {
+          if (!root.dataset.ready) root.classList.remove("js");
+        }, 6000);
+      })(document.documentElement);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

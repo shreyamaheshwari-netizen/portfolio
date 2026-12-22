@@ -1,0 +1,9 @@
+/* ---------- download CV button ---------- */
+.cv-btn{font:500 1rem var(--sans);color:var(--plum);background:transparent;border:1.5px solid var(--plum);border-radius:99px;padding:.5rem .95rem;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;transition:background .25s,color .25s}
+.cv-btn b{display:inline-block;transition:transform .4s var(--ease)}
+.cv-btn:hover{background:var(--sage)}
+.cv-btn:hover b{transform:translateY(3px)}
+.cv-btn:disabled{opacity:.6;cursor:progress}
+.cv-btn.cv-big{font-size:1.1rem;padding:.8rem 1.4rem;background:var(--plum);color:var(--ivory);border-color:var(--plum)}
+.cv-btn.cv-big:hover{background:var(--lilac-t);border-color:var(--lilac-t)}
+@media(max-width:560px){.nav .cv-btn{padding:.45rem .6rem;font-size:.92rem}}

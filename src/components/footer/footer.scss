@@ -1,0 +1,6 @@
+/* ---------- footer ---------- */
+.foot{background:var(--ivory)}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1.4rem var(--pad);font-size:.9rem}
+.foot-row a{text-decoration:none;font-weight:700}
+/* phones: handwritten line on top, then credit and "back to top" side by side */
+@media(max-width:560px){.foot-row{gap:.5rem .4rem}.foot-row .hand{order:-1;flex:0 0 100%;font-size:1.4rem}}

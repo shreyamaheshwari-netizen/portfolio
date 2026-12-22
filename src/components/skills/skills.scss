@@ -1,0 +1,41 @@
+/* =========================================================
+   FOLDER BAND
+   ========================================================= */
+.folder-band{background:var(--ivory);padding:clamp(3rem,7vw,5rem) var(--pad) 0;overflow:hidden;border-bottom:2px solid var(--plum)}
+.folder-inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem;align-items:end;max-width:1400px;margin:0 auto}
+.folder-text{padding-bottom:clamp(2rem,4vw,3rem)}
+.folder-text .sticker-list{max-width:560px}
+.folder-text p{max-width:380px;font-size:1.08rem;margin:2.5rem 0 0}
+.folder{position:relative;height:clamp(300px,34vw,420px)}
+.folder-back{position:absolute;inset:18% 0 0 0;background:var(--sage-d);border-radius:14px 14px 0 0}
+.folder-back::before{content:"";position:absolute;left:0;top:-34px;width:38%;height:40px;background:var(--sage-d);border-radius:14px 14px 0 0}
+.folder-front{position:absolute;left:0;right:0;bottom:0;height:40%;border-radius:10px 10px 0 0;z-index:3;
+  background:repeating-linear-gradient(90deg,var(--pink) 0 34px,var(--sage-d) 34px 68px);box-shadow:0 -10px 24px -10px rgba(75,38,60,.4);display:flex;align-items:flex-end;padding:1rem 1.2rem}
+.folder-front::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 40%);border-radius:inherit}
+.folder-front span{position:relative;background:var(--ivory);padding:.4rem .8rem;font:700 .8rem var(--sans);border-radius:4px;transform:rotate(-2deg)}
+/* cards tuck in by their empty bottom edge only, so the pocket never covers text */
+.tools{position:absolute;inset:0 4% 37% 4%;z-index:2;display:flex;justify-content:center;align-items:flex-end;gap:2%}
+.tool{flex:1 1 0;max-width:150px;min-height:184px;border-radius:10px;display:flex;flex-direction:column;justify-content:flex-start;gap:.4rem;padding:.9rem;box-shadow:0 10px 22px -12px rgba(0,0,0,.45);transition:transform .5s var(--ease)}
+.tool b{font:900 clamp(1.4rem,3vw,2.4rem)/1 var(--disp);letter-spacing:-.04em}
+.tool span{font-size:.78rem;font-weight:700}
+.tool:hover{transform:translateY(-22%) rotate(0)!important}
+.tl-ps{background:var(--plum);color:var(--lilac);transform:rotate(-8deg) translateY(4%)}
+.tl-ai{background:var(--butter);color:var(--plum);transform:rotate(-3deg) translateY(-10%)}
+.tl-id{background:var(--pink);color:var(--plum);transform:rotate(2deg) translateY(-2%)}
+.tl-pc{background:var(--lilac);color:var(--plum);transform:rotate(6deg) translateY(-14%)}
+.tl-lr{background:var(--ivory);color:var(--plum);transform:rotate(10deg) translateY(6%)}
+@media(max-width:1000px){.folder-inner{grid-template-columns:minmax(0,1fr)}.folder-text{padding-bottom:0}.folder{height:420px}.folder-front{height:24%}.tools{inset:0 3% 28% 3%;flex-wrap:wrap;align-content:flex-end;row-gap:18px}.tool{flex:0 0 30%;min-height:112px;padding:.6rem}.tool span{font-size:.75rem}}
+
+
+.skills{margin-top:2rem}
+.skills .hand{margin:0 0 .8rem;font-size:1.6rem}
+.sticker-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.6rem}
+.sticker-list li{padding:.55rem 1rem;border-radius:99px;font-weight:700;color:var(--plum);font-size:.95rem;box-shadow:2px 3px 0 rgba(0,0,0,.25);transition:transform .35s var(--ease)}
+.sticker-list li:nth-child(odd){transform:rotate(-2deg)}
+.sticker-list li:nth-child(3n){transform:rotate(3deg)}
+.sticker-list li:hover{transform:rotate(0) translateY(-4px) scale(1.06)}
+.s-l{background:var(--lilac)}.s-s{background:var(--sage)}.s-p{background:var(--pink)}.s-b{background:var(--beige)}
+button.tool{border:0;font:inherit;text-align:left;cursor:pointer;position:relative}
+.tool:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.tool-count{font:700 normal .75rem var(--sans);background:var(--ivory);color:var(--plum);border-radius:99px;padding:.15rem .45rem;align-self:flex-start;white-space:nowrap}
+.folder-text p .hand{display:block;font-size:1.35rem;margin-top:.4rem;color:var(--lilac-t)}

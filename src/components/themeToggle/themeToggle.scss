@@ -1,0 +1,8 @@
+/* ---------- light / dark switch ---------- */
+.theme-btn{flex:none;width:42px;height:42px;padding:0;display:grid;place-items:center;border:1.5px solid var(--plum);border-radius:50%;background:transparent;color:var(--plum);transition:background .25s,color .25s,transform .5s var(--ease)}
+.theme-btn:hover{background:var(--sage);color:#4B263C;transform:rotate(-20deg)}
+.theme-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-btn .ic-moon{fill:currentColor}
+.theme-btn .ic-sun{display:none}
+:root[data-theme="dark"] .theme-btn .ic-moon{display:none}
+:root[data-theme="dark"] .theme-btn .ic-sun{display:block}

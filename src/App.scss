@@ -1,0 +1,113 @@
+/* =========================================================
+   Shreya Maheshwari — portfolio · global tokens & utilities
+   Palette: ivory paper, plum ink, lilac / sage / pink / beige
+   ========================================================= */
+:root{
+  color-scheme:light;
+  --ivory:#F3F0ED;
+  --paper:#EFE9E2;
+  --lilac:#C6B1DF;
+  --lilac-d:#A98CCB;
+  --lilac-t:#7A58A3; /* lilac dark enough to read as text on ivory */
+  --sage:#D6DDB5;
+  --sage-d:#9FAD6E;
+  --pink:#E9B9C5;
+  --pink-d:#D98FA3;
+  --plum:#4B263C;
+  --plum-2:#6B3A57;
+  --beige:#D9C9A7;
+  --butter:#EFDFA0;
+  --ink:var(--plum);
+  --disp:"Unbounded","Arial Black",system-ui,sans-serif;
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,Segoe UI,sans-serif;
+  --hand:"Caveat","Comic Sans MS",cursive;
+  --pad:clamp(16px,4vw,56px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+::selection{background:var(--lilac);color:var(--plum)}
+:focus-visible{outline:2px dashed var(--plum);outline-offset:4px;border-radius:6px}
+[hidden]{display:none!important}
+
+/* ---------- textures ---------- */
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .29 0 0 0 0 .15 0 0 0 0 .23 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{background-position:0 0}25%{background-position:-40px 30px}50%{background-position:30px -50px}75%{background-position:-20px -10px}}
+.halftone{background-image:radial-gradient(var(--c,rgba(75,38,60,.25)) 1.2px,transparent 1.6px);background-size:9px 9px}
+
+/* ---------- type helpers ---------- */
+.display{font-family:var(--disp);font-weight:900;letter-spacing:-.04em;line-height:.88;margin:0;text-transform:uppercase}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.hand{font-family:var(--hand);font-weight:600;font-size:1.35rem;line-height:1.1;color:var(--plum-2)}
+.mix{margin:0;line-height:.9}
+.mix .block{font-family:var(--disp);font-weight:900;letter-spacing:-.05em;text-transform:lowercase;font-size:clamp(3rem,9vw,7.5rem);display:inline-block}
+.mix .serif{font-size:clamp(2.6rem,8vw,6.8rem);color:var(--lilac-t);display:inline-block;margin-left:-.25em;transform:translateY(.15em) rotate(-4deg)}
+.label-chip{display:inline-block;font:700 .8rem/1 var(--sans);padding:.5em .9em .55em;background:var(--lilac);color:var(--plum);border-radius:6px;transform:rotate(-3deg);letter-spacing:.02em}
+.lc-sage{background:var(--sage-d)}
+.lc-plum{background:var(--plum);color:var(--ivory)}
+.fine{font-size:.82rem;opacity:.6;margin:2rem 0 0}
+mark{background:linear-gradient(transparent 55%,var(--sage) 55% 92%,transparent 92%);color:inherit;padding:0 .1em}
+mark.m2{background:linear-gradient(transparent 55%,var(--pink) 55% 92%,transparent 92%)}
+
+/* ---------- shared decorations ---------- */
+.burst{position:absolute;inset:0;width:100%;height:100%;fill:var(--lilac);overflow:visible}
+.orbit{position:absolute;left:-6%;top:6%;width:112%;height:100%;fill:none;stroke:var(--lilac-d);stroke-width:2.4;stroke-linecap:round;z-index:-1;pointer-events:none;overflow:visible}
+.orbit path{stroke-dasharray:2200;stroke-dashoffset:2200;animation:draw 2.4s .5s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:48px;padding:.7rem 1.3rem;border:1.5px solid var(--plum);border-radius:99px;text-decoration:none;font-weight:700;background:transparent;transition:background .3s,color .3s,transform .3s var(--ease)}
+.btn span{display:inline-block;transition:transform .4s var(--ease)}
+.btn:hover{background:var(--plum);color:var(--ivory)}
+.btn:hover span{transform:rotate(-45deg)}
+
+/* ---------- splashes (spray paint) ---------- */
+.splash{position:absolute;pointer-events:none;border-radius:50%;filter:url(#spray) blur(2px);opacity:.75}
+.splash-a{width:min(70vw,780px);aspect-ratio:1.6;left:8%;top:14%;background:radial-gradient(closest-side,var(--lilac) 0 40%,rgba(198,177,223,.55) 62%,transparent 100%)}
+.splash-b{width:min(36vw,380px);aspect-ratio:1;right:-6%;bottom:0;background:radial-gradient(closest-side,var(--sage) 0 35%,rgba(214,221,181,.4) 65%,transparent)}
+.splash-c{width:min(80vw,800px);aspect-ratio:1.4;right:-10%;top:10%;background:radial-gradient(closest-side,var(--pink) 0 30%,rgba(233,185,197,.45) 60%,transparent)}
+
+/* ---------- reveal animations ---------- */
+/* Hidden only while html.js is set (index.html); :where keeps the old specificity */
+:where(.js) .reveal{opacity:0;transform:translateY(40px)}
+.reveal{transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal-img{transition:clip-path 1.2s var(--ease),transform .5s var(--ease)}
+:where(.js) .reveal-img{clip-path:inset(100% 0 0 0)}
+.reveal-img.in{clip-path:inset(-20% -20% -20% -20%)}
+:where(.js) .card{opacity:0;transform:translateY(60px)}
+.card.in{opacity:1;transform:none}
+:where(.js) .split .ch{transform:translateY(110%);opacity:0}
+.split .ch{display:inline-block;transition:transform .9s var(--ease),opacity .9s var(--ease)}
+.split.in .ch{transform:none;opacity:1}
+
+.float{animation:float 6s ease-in-out infinite}
+.float-rev{animation:float 7s ease-in-out infinite reverse}
+.float-slow{animation:floatR 9s ease-in-out infinite}
+[data-speed]{translate:0 var(--py,0px)}
+@keyframes float{0%,100%{translate:0 var(--py,0px)}50%{translate:0 calc(var(--py,0px) - 14px)}}
+@keyframes floatR{0%,100%{translate:0 var(--py,0px);rotate:0deg}50%{translate:0 calc(var(--py,0px) - 10px);rotate:1.5deg}}
+.spin{animation:spin 40s linear infinite}
+.spin-slow{animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.view{animation:pageIn .7s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(20px)}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.card,.split .ch{opacity:1!important;transform:none!important}
+  .reveal-img{clip-path:none!important}
+  .orbit path{stroke-dashoffset:0}
+}
+
+/* ---------- accessibility ---------- */
+.skip-link{position:absolute;left:1rem;top:-100px;z-index:100;background:var(--plum);color:var(--ivory);padding:.6rem 1rem;border-radius:8px;text-decoration:none;font-weight:700}
+.skip-link:focus{top:1rem}

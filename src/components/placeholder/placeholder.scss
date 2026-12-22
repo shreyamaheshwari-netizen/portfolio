@@ -1,0 +1,8 @@
+/* =========================================================
+   PLACEHOLDERS
+   ========================================================= */
+.ph{position:relative;width:100%;height:100%;overflow:hidden;background:var(--beige)}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph-label{position:absolute;left:10px;bottom:10px;z-index:2;font:700 .75rem/1.2 var(--sans);background:rgba(243,240,237,.92);color:var(--plum);padding:.3rem .55rem;border-radius:4px;max-width:calc(100% - 20px)}
+.ph-label::before{content:"✎ ";}
+.ph-img img{width:100%;height:100%;object-fit:cover}

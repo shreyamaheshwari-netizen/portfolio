@@ -1,0 +1,23 @@
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);transition:transform .4s var(--ease),background .3s}
+.nav.scrolled{background:rgba(243,240,237,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav.hide{transform:translateY(-110%)}
+.logo{display:flex;align-items:center;gap:.55rem;text-decoration:none}
+.logo-mark{width:42px;height:42px;border-radius:50%;background:var(--plum);color:var(--sage);display:grid;place-items:center;font:900 1.1rem var(--disp);transition:transform .5s var(--ease)}
+.logo:hover .logo-mark{transform:rotate(-200deg) scale(1.08);background:var(--lilac-t);color:#fff}
+.logo-txt{font:800 1.05rem var(--disp);letter-spacing:-.04em}
+.logo-txt i{font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--lilac-t)}
+.nav-links{display:flex;gap:.3rem;align-items:center}
+.nav-links a{text-decoration:none;font-weight:500;padding:.55rem .9rem;border-radius:99px;transition:background .25s}
+.nav-links a:hover{background:var(--sage)}
+.nav-cta{background:var(--plum);color:var(--ivory)!important}
+.nav-cta:hover{background:var(--lilac-t)!important}
+.nav-cta b{display:inline-block;transition:transform .6s var(--ease)}
+.nav-cta:hover b{transform:rotate(180deg)}
+@media(max-width:560px){.nav-links a:not(.nav-cta){padding:.5rem .55rem;font-size:.92rem}.logo-txt{display:none}}
+.nav-links a,.nav-links .cv-btn{white-space:nowrap}
+@media(max-width:760px){.logo,.nav-links a,.nav-links .cv-btn{min-height:44px}.nav-links a{display:inline-flex;align-items:center;gap:.3rem}.nav-links .theme-btn{width:44px;height:44px}}
+/* phones: "skills" and "films" make room for the rest */
+@media(max-width:700px){.nav-links a[href="#videography"]{display:none}}
+@media(max-width:480px){.nav{padding-left:14px;padding-right:14px}.logo-mark{width:38px;height:38px;flex:none}.nav-links{gap:clamp(.3rem,2.4vw,.7rem)}.nav-links a[href="#skills"]{display:none}.nav-links a:not(.nav-cta){padding:.45rem .3rem;font-size:.92rem}.nav-links .cv-btn{padding:.4rem .7rem;font-size:.88rem;margin:0}.nav-links .cv-btn b,.nav-cta b{display:none}.nav-links .nav-cta{padding:.5rem .8rem;font-size:.9rem}}
+@media(max-width:340px){.nav{padding-left:10px;padding-right:10px}.logo-mark{width:34px;height:34px}.nav-links{gap:.3rem}.nav-links .cv-btn{padding:.4rem .5rem}.nav-links .nav-cta{padding:.5rem .55rem}}

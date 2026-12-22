@@ -1,0 +1,18 @@
+/* ---------- tool gallery (Skills & Tools → click a tool) ---------- */
+.tg{position:fixed;inset:0;z-index:150;background:rgba(43,20,34,.55);display:flex;justify-content:center;align-items:flex-end;animation:pageIn .3s var(--ease)}
+.tg-panel{width:min(1200px,100%);max-height:88vh;overflow-y:auto;background:var(--ivory);border-radius:18px 18px 0 0;padding:clamp(1.2rem,3vw,2.2rem) var(--pad) 2.5rem;box-shadow:0 -20px 60px rgba(0,0,0,.3)}
+.tg-head{display:flex;align-items:center;gap:1rem;position:sticky;top:calc(-1 * clamp(1.2rem,3vw,2.2rem));background:var(--ivory);padding:.6rem 0 1rem;z-index:2}
+.tg-tile{flex:none;width:56px;height:56px;border-radius:10px;display:grid;place-items:center;background:var(--butter);font:900 1.4rem var(--disp);letter-spacing:-.04em}
+.tg-head h2{margin:0;flex:1;font:900 clamp(1.4rem,3.4vw,2.4rem)/1 var(--disp);letter-spacing:-.05em}
+.tg-head h2 .serif{font-weight:400;color:var(--lilac-t);letter-spacing:0}
+.tg-close{flex:none;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--plum);background:transparent;color:var(--plum);font-size:1.1rem;font-weight:700;cursor:pointer}
+.tg-close:hover{background:var(--sage)}
+.tg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem}
+.tg-grid figure{margin:0;display:flex;flex-direction:column;gap:.45rem}
+.tg-grid button{padding:0;border:0;background:#fff;border-radius:6px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3;box-shadow:0 14px 30px -20px rgba(75,38,60,.6);transition:transform .4s var(--ease)}
+.tg-grid button:hover{transform:translateY(-4px)}
+.tg-grid img{width:100%;height:100%;object-fit:contain;display:block}
+.tg-grid figcaption{display:flex;justify-content:space-between;gap:.5rem;font-size:.9rem}
+.tg-grid figcaption span{font:400 italic 1.05rem var(--serif)}
+.tg-grid figcaption a{font-weight:700;white-space:nowrap}
+.tg-empty{font-size:1.8rem;margin:2rem 0}
