@@ -81,7 +81,6 @@ const FilmCard = ({ film, active, onActive }: CardProps) => {
         )}
       </div>
       <figcaption>{film.title}</figcaption>
-      <span className="label-chip vg-sticker">{videography.keyword}</span>
     </figure>
   );
 };

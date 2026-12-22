@@ -14,8 +14,6 @@
 .vg-screen{position:relative;background:#1E1219}
 .vg-screen video{display:block;width:100%;height:auto}
 .vg-card figcaption{margin-top:.55rem;font:400 italic 1.15rem/1.2 var(--serif);color:#4B263C}
-.vg-sticker{position:absolute;z-index:2;top:-12px;right:-6px;background:var(--butter);transform:rotate(5deg);box-shadow:0 4px 10px -4px rgba(75,38,60,.5);pointer-events:none}
-.vg-card:nth-child(even) .vg-sticker{background:var(--sage);right:auto;left:-6px;transform:rotate(-5deg)}
 
 /* the whole film is the button until its sound is on */
 .vg-tap{position:absolute;inset:0;width:100%;border:0;padding:0;background:none;cursor:pointer}
