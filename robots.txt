@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shreyamaheshwari-netizen.github.io/portfolio/sitemap.xml
