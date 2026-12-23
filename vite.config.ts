@@ -3,9 +3,9 @@ import react from "@vitejs/plugin-react";
 import { imageSizes } from "./scripts/imageSizesPlugin";
 
 // https://vite.dev/config/
-// Future personal domain (placeholder until bought). The only place to change
+// Personal domain, used only by the :domain scripts. The only place to change
 // it: the CNAME, canonical/OG tags, sitemap and JSON-LD follow.
-const CUSTOM_DOMAIN = "shreyamaheshwari.com";
+const CUSTOM_DOMAIN = "byshreya.com";
 
 // `npm run build` / `deploy` -> GitHub Pages at <user>.github.io/portfolio/
 // `npm run build:domain` / `deploy:domain` -> https://CUSTOM_DOMAIN/ (root base)
