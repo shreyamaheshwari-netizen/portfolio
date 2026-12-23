@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shreyamaheshwari-netizen.github.io/portfolio/sitemap.xml
+Sitemap: https://byshreya.com/sitemap.xml
