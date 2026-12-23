@@ -16,7 +16,7 @@ case-study page for every project.
   their own chunks with `React.lazy` + `Suspense`; real images use
   `loading="lazy"`
 - Build-time prerender so the full page is in the HTML for search engines
-- GitHub Pages deploy via `gh-pages` and GitHub Actions
+- GitHub Pages deploy via `gh-pages`
 
 ## Getting started
 
@@ -59,22 +59,20 @@ scripts/
   to the `Placeholder` component (hero cutout in `hero.tsx`, portrait in
   `about.tsx`, project covers via the `cover` field in `profile.ts`).
 
-## Deploying to GitHub Pages
+## Deploying
 
-1. Push this folder to https://github.com/shreyamaheshwari-netizen/portfolio.
-2. Pushing to `main` runs `.github/workflows/ci.yml`, which builds and pushes
-   `dist/` to the `gh-pages` branch. (Or run `npm run deploy` locally.)
-3. Repository Settings → Pages → Source: "Deploy from a branch", branch
-   `gh-pages`, folder `/ (root)`.
-4. The site is at `https://shreyamaheshwari-netizen.github.io/portfolio/`. If the
-   repo moves, change `GITHUB_USER` and `REPO` in `vite.config.ts`.
+The site is at https://byshreya.com, served by GitHub Pages from the `gh-pages`
+branch.
 
-## Moving to a custom domain later
+1. Run `npm run deploy:domain`. It builds the site for byshreya.com and pushes
+   `dist/` to `gh-pages`.
+2. Always use `deploy:domain`, never plain `npm run deploy`. The plain one
+   builds for `github.io/portfolio/` and removes the `CNAME` file, which takes
+   byshreya.com offline.
+3. Pushing to `main` only stores the code. It doesn't deploy anything.
 
-1. Set `CUSTOM_DOMAIN` in `vite.config.ts` to the real domain.
-2. In the workflow, change `BUILD_SCRIPT` to `build:domain` (or run
-   `npm run deploy:domain`). This builds at the root path and adds a `CNAME`.
-3. At the domain registrar, add the DNS records GitHub Pages shows, then tick
-   "Enforce HTTPS" in Settings → Pages.
+Setup, already done: the DNS records for byshreya.com point to GitHub Pages, and
+Settings → Pages deploys from `gh-pages`, folder `/ (root)`. To change the
+domain, edit `CUSTOM_DOMAIN` in `vite.config.ts` and update the DNS records.
 
-Project routes use the URL hash, so nothing else needs to change.
+Project routes use the URL hash, so they work without extra server setup.
