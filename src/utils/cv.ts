@@ -143,8 +143,8 @@ export async function downloadCv(siteUrl: string) {
   ];
   for (const [label, url] of contact) {
     const lines = doc.splitTextToSize(plain(label), sideW) as string[];
-    doc.textWithLink(lines[0], M, y, { url });
-    if (lines.length > 1) doc.text(lines.slice(1), M, y + 4.2);
+    // every line is a link, so a wrapped address is clickable too
+    lines.forEach((line, i) => doc.textWithLink(line, M, y + 4.2 * i, { url }));
     y += 4.2 * lines.length + 1.4;
   }
   y += 3;
@@ -170,7 +170,9 @@ export async function downloadCv(siteUrl: string) {
   doc.setTextColor(...PLUM);
   doc.text(plain(`${profile.degree}, ${profile.department}`), mainX, y);
   y += 5;
-  y = para(`${profile.college}  |  ${profile.status}  |  Batch of ${profile.batch}`, mainX, y, mainW) + 6;
+  // the heading above already names the degree
+  const semester = profile.status.replace(`${profile.degree}, `, "");
+  y = para(`${profile.college}  |  ${semester}  |  Batch of ${profile.batch}`, mainX, y, mainW) + 6;
 
   const work = projects;
   y = heading("Selected work", mainX, y, mainW);
