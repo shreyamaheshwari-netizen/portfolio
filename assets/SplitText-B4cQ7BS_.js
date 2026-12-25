@@ -1,1 +1,0 @@
-import{j as s}from"./index-oUbolLeA.js";const i=({text:e,delay:n=0})=>s.jsx(s.Fragment,{children:[...e].map((t,a)=>t===" "?" ":s.jsx("span",{className:"ch",style:{transitionDelay:`${n+a*.035}s`},children:t},a))});export{i as S};
