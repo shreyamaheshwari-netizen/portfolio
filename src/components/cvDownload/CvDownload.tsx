@@ -1,28 +1,18 @@
-import { useState } from "react";
+import cvPdf from "../../assets/shreya_maheshwari_cv.pdf";
 import "./cvDownload.scss";
 
-// "Download CV" button. The PDF is generated in the browser from
-// data/profile.ts (see utils/cv.ts), so it always matches the site.
-const CvDownload = ({ className = "", label = "download CV" }: { className?: string; label?: string }) => {
-  const [busy, setBusy] = useState(false);
-
-  const download = async () => {
-    if (busy) return;
-    setBusy(true);
-    try {
-      const { downloadCv } = await import("../../utils/cv");
-      const siteUrl = window.location.origin + import.meta.env.BASE_URL;
-      await downloadCv(siteUrl);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <button type="button" className={`cv-btn ${className}`} onClick={download} disabled={busy} aria-busy={busy}>
-      {busy ? "making PDF…" : label} <b aria-hidden="true">↓</b>
-    </button>
-  );
+// "Download CV" button. To update the CV, replace the PDF in src/assets.
+const download = () => {
+  const link = document.createElement("a");
+  link.href = cvPdf;
+  link.download = "Shreya_Maheshwari_CV.pdf";
+  link.click();
 };
+
+const CvDownload = ({ className = "", label = "download CV" }: { className?: string; label?: string }) => (
+  <button type="button" className={`cv-btn ${className}`} onClick={download}>
+    {label} <b aria-hidden="true">↓</b>
+  </button>
+);
 
 export default CvDownload;
